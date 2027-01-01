@@ -91,6 +91,25 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 4
+        // Task 03.3: Filter Products
+        // Write a method called FilterProducts that accepts the product list and a Predicate.
+        // The method returns a List of products that match the condition.
+        // Scenario 5 Low-Stock Alert: products with Stock < 20, printed as
+        //                             "[LOW STOCK] Name: only X left!"
+        // Delegate used: Predicate<Product> - the classic "test one item, answer true/false"
+        // delegate. Func<Product, bool> would also work, but the sheet asks for a Predicate,
+        // and it is the idiomatic type for a condition passed into a filter.
+        {
+            Console.WriteLine("--- Low-Stock Alert ---");
+            List<Product> lowStock = FilterProducts(catalog, p => p.Stock < 20);
+            foreach (Product product in lowStock)
+            {
+                Console.WriteLine($"[LOW STOCK] {product.Name}: only {product.Stock} left!");
+            }
+            Console.WriteLine();
+        }
+        #endregion
     }
 
     // The starter catalog from the sheet, copied as given.
