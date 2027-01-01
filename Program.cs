@@ -45,6 +45,25 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 2
+        // Task 03.1: Print Reports
+        // Write a method called PrintReport that accepts the product list and an Action.
+        // The method loops through all products and calls the action on each one.
+        // Scenario 1 Short Report:    print each product as "Name - $Price"
+        // Scenario 2 Detailed Report: print each product as "[Category] Name | Price: $X | Stock: Y"
+        // Delegate used: Action<Product> - it takes a product and returns nothing, which is
+        // exactly "do something with this product". The printing format lives in the caller's
+        // lambda, so a new report format needs no change to PrintReport.
+        {
+            Console.WriteLine("--- Short Report ---");
+            PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price:0.##}"));
+
+            Console.WriteLine();
+            Console.WriteLine("--- Detailed Report ---");
+            PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price:0.##} | Stock: {p.Stock}"));
+            Console.WriteLine();
+        }
+        #endregion
     }
 
     // The starter catalog from the sheet, copied as given.
