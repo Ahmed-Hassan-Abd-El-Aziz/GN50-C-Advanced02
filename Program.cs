@@ -64,6 +64,33 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 3
+        // Task 03.2: Transform Products
+        // Write a method called TransformProducts that accepts the product list and a Func.
+        // The method returns a List by applying the function to each product.
+        // Scenario 3 Summary List: transform each product into a string like "Laptop ($1200)".
+        // Scenario 4 Price Label:  transform each product into "Expensive!" if Price > $100,
+        //                          or "Affordable" otherwise, printed as "Name: Label".
+        // Delegate used: Func<Product, string> - it takes a product and returns a new value,
+        // so one method can project the catalog into any shape the caller asks for.
+        {
+            Console.WriteLine("--- Summary List ---");
+            List<string> summaries = TransformProducts(catalog, p => $"{p.Name} (${p.Price:0.##})");
+            foreach (string summary in summaries)
+            {
+                Console.WriteLine(summary);
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("--- Price Labels ---");
+            List<string> labels = TransformProducts(catalog, p => $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}");
+            foreach (string label in labels)
+            {
+                Console.WriteLine(label);
+            }
+            Console.WriteLine();
+        }
+        #endregion
     }
 
     // The starter catalog from the sheet, copied as given.
