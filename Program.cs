@@ -1,0 +1,110 @@
+using System.Text;
+
+namespace GN50_C_Advanced02;
+
+// Shape required by the instructor's recording: one repository per assignment, each answer
+// inside a #region Question N block with the task's own text from the sheet above it.
+// The sheet is "Online Store Order Processing" and it numbers its tasks Task 01 and Task 03
+// (with 3.1, 3.2, 3.3); there is no Task 02 in the PDF, so there are four regions here.
+// The starter code (Product model and catalog) is copied exactly as the sheet gives it.
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        List<Product> catalog = BuildCatalog();
+
+    }
+
+    // The starter catalog from the sheet, copied as given.
+    private static List<Product> BuildCatalog()
+    {
+        List<Product> catalog = new()
+        {
+            new Product { Id=1, Name="Laptop", Category="Electronics", Price=1200, Stock=10 },
+            new Product { Id=2, Name="Phone", Category="Electronics", Price=800, Stock=25 },
+            new Product { Id=3, Name="T-Shirt", Category="Clothing", Price=30, Stock=100 },
+            new Product { Id=4, Name="Jeans", Category="Clothing", Price=60, Stock=50 },
+            new Product { Id=5, Name="Chocolate", Category="Food", Price=5, Stock=200 },
+            new Product { Id=6, Name="Coffee Beans", Category="Food", Price=15, Stock=80 },
+            new Product { Id=7, Name="C# Book", Category="Books", Price=45, Stock=30 },
+            new Product { Id=8, Name="Novel", Category="Books", Price=20, Stock=60 },
+            new Product { Id=9, Name="Headphones", Category="Electronics", Price=150, Stock=40 },
+            new Product { Id=10, Name="Jacket", Category="Clothing", Price=120, Stock=15 }
+        };
+
+        return catalog;
+    }
+
+    // Task 01: one search method that takes the filter as a delegate.
+    private static List<Product> SearchProducts(List<Product> products, Func<Product, bool> filter)
+    {
+        List<Product> results = new List<Product>();
+
+        foreach (Product product in products)
+        {
+            if (filter(product))
+            {
+                results.Add(product);
+            }
+        }
+
+        return results;
+    }
+
+    // Task 03.1: one reporting engine, the caller decides what to print.
+    private static void PrintReport(List<Product> products, Action<Product> print)
+    {
+        foreach (Product product in products)
+        {
+            print(product);
+        }
+    }
+
+    // Task 03.2: one transform method, the caller decides the output shape.
+    private static List<TResult> TransformProducts<TResult>(List<Product> products, Func<Product, TResult> transform)
+    {
+        List<TResult> results = new List<TResult>();
+
+        foreach (Product product in products)
+        {
+            results.Add(transform(product));
+        }
+
+        return results;
+    }
+
+    // Task 03.3: one filter method built on Predicate<T>.
+    private static List<Product> FilterProducts(List<Product> products, Predicate<Product> match)
+    {
+        List<Product> results = new List<Product>();
+
+        foreach (Product product in products)
+        {
+            if (match(product))
+            {
+                results.Add(product);
+            }
+        }
+
+        return results;
+    }
+
+    // Shared row format used by the four searches in Task 01: "Name - $Price (Stock: X)".
+    private static void PrintRows(List<Product> products)
+    {
+        foreach (Product product in products)
+        {
+            Console.WriteLine($"{product.Name} - ${product.Price:0.##} (Stock: {product.Stock})");
+        }
+    }
+}
+
+// Starter code from the sheet: the product model.
+public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Category { get; set; } // "Electronics", "Clothing", "Food", "Books"
+    public double Price { get; set; }
+    public int Stock { get; set; }
+}
