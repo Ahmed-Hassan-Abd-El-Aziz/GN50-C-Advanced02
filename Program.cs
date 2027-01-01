@@ -13,6 +13,38 @@ internal class Program
     {
         List<Product> catalog = BuildCatalog();
 
+        #region Question 1
+        // Task 01: Smart Product Search
+        // Write a single method called SearchProducts that accepts two parameters:
+        //   1. The product list (List<Product>)
+        //   2. A delegate representing the filter condition (Func<Product, bool>)
+        // The method returns a List containing only the products that satisfy the condition.
+        // Then call it four times with different lambdas:
+        //   1. All Electronics products
+        //   2. Products cheaper than $50
+        //   3. Products that are in stock (Stock > 0)
+        //   4. Clothing products under $100
+        // Delegate used: Func<Product, bool> - it takes a Product and returns true/false,
+        // which is exactly a "filter condition", so the caller supplies the rule as a lambda
+        // and SearchProducts never changes when a new search is added.
+        {
+            Console.WriteLine("--- Electronics ---");
+            PrintRows(SearchProducts(catalog, p => p.Category == "Electronics"));
+
+            Console.WriteLine();
+            Console.WriteLine("--- Under $50 ---");
+            PrintRows(SearchProducts(catalog, p => p.Price < 50));
+
+            Console.WriteLine();
+            Console.WriteLine("--- In Stock ---");
+            PrintRows(SearchProducts(catalog, p => p.Stock > 0));
+
+            Console.WriteLine();
+            Console.WriteLine("--- Clothing Under $100 ---");
+            PrintRows(SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100));
+            Console.WriteLine();
+        }
+        #endregion
     }
 
     // The starter catalog from the sheet, copied as given.
